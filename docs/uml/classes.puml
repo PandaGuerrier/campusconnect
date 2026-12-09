@@ -1,0 +1,60 @@
+@startuml classes
+' CampusConnect — Diagramme de classes
+' Modèle de conception : rien n'est encore implémenté
+skinparam shadowing false
+hide empty methods
+
+enum Role {
+  ETUDIANT
+  ORGANISATEUR
+  ADMINISTRATEUR
+}
+
+class Utilisateur {
+  - id : int
+  - nom : String
+  - email : String {unique}
+  - motDePasseHache : String
+  - role : Role
+}
+
+class Etudiant
+class Organisateur
+
+class Evenement {
+  - id : int
+  - nom : String
+  - description : String
+  - dateHeure : DateTime
+  - lieu : String
+  - capaciteMax : int
+  + placesRestantes() : int
+  + estComplet() : boolean
+}
+
+class Inscription {
+  - id : int
+  - dateInscription : DateTime
+}
+
+Utilisateur <|-- Etudiant
+Utilisateur <|-- Organisateur
+Utilisateur --> "1" Role
+
+Organisateur "1" -- "0..*" Evenement : organise >
+Etudiant "1" -- "0..*" Inscription : effectue >
+Evenement "1" -- "0..*" Inscription : concerne >
+
+note bottom of Inscription
+  Un étudiant ne peut avoir qu'une
+  inscription par événement
+  (couple Etudiant + Evenement unique).
+end note
+
+note right of Evenement
+  placesRestantes() = capaciteMax
+  moins le nombre d'inscriptions.
+  Liste d'attente : à confirmer
+  avec le Product Owner.
+end note
+@enduml

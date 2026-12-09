@@ -1,0 +1,42 @@
+@startuml cas-utilisation
+' CampusConnect — Diagramme de cas d'utilisation
+' Fonctionnalités PRÉVUES (projet en phase de conception, rien n'est développé)
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Étudiant" as Etudiant
+actor "Organisateur" as Organisateur
+actor "Administrateur (BDE)" as Admin
+
+rectangle "CampusConnect" {
+  usecase "Créer un compte\n(CCG1-17)" as UC_Compte
+  usecase "Se connecter\n(CCG1-18)" as UC_Login
+  usecase "Consulter les événements\n(CCG1-14)" as UC_Consulter
+  usecase "Rechercher un événement\n(CCG1-15)" as UC_Rechercher
+  usecase "Filtrer par catégorie\n(CCG1-16)" as UC_Filtrer
+  usecase "S'inscrire à un événement\n(CCG1-20)" as UC_Inscrire
+  usecase "Créer un événement\n(CCG1-19)" as UC_Creer
+  usecase "Modifier ses événements\n(CCG1-21)" as UC_Modifier
+  usecase "Attribuer le rôle organisateur" as UC_Role
+}
+
+Etudiant --> UC_Compte
+Etudiant --> UC_Login
+Etudiant --> UC_Consulter
+Etudiant --> UC_Rechercher
+Etudiant --> UC_Filtrer
+Etudiant --> UC_Inscrire
+
+Organisateur --> UC_Login
+Organisateur --> UC_Creer
+Organisateur --> UC_Modifier
+
+Admin --> UC_Role
+
+UC_Inscrire ..> UC_Login : <<include>>
+UC_Creer ..> UC_Login : <<include>>
+UC_Modifier ..> UC_Login : <<include>>
+UC_Rechercher ..> UC_Consulter : <<extend>>
+UC_Filtrer ..> UC_Consulter : <<extend>>
+@enduml

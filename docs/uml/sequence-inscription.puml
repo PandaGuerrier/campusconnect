@@ -1,0 +1,37 @@
+@startuml sequence-inscription
+' CampusConnect — Diagramme de séquence : inscription à un événement (CCG1-20)
+' Scénario de conception : aucune implémentation n'existe encore.
+skinparam shadowing false
+autonumber
+
+actor "Étudiant (connecté)" as E
+participant "Interface web" as UI
+participant "API CampusConnect" as API
+database "Base de données" as DB
+
+E -> UI : Ouvre la page d'un événement
+UI -> API : Demande le détail de l'événement
+API -> DB : Lire l'événement et ses inscriptions
+DB --> API : Événement, places restantes
+API --> UI : Détail de l'événement
+UI --> E : Affiche le bouton « S'inscrire »
+
+E -> UI : Clique sur « S'inscrire »
+UI -> API : Demande d'inscription (étudiant, événement)
+API -> DB : Vérifier inscription existante et places restantes
+DB --> API : Résultat de la vérification
+
+alt Étudiant déjà inscrit
+  API --> UI : Refus : inscription déjà existante
+  UI --> E : « Vous êtes déjà inscrit à cet événement »
+else Événement complet (places restantes = 0)
+  API --> UI : Refus : événement complet
+  UI --> E : « Cet événement est complet »
+  note right of UI : Liste d'attente :\nà confirmer avec le PO
+else Inscription possible
+  API -> DB : Créer l'inscription
+  DB --> API : Inscription enregistrée
+  API --> UI : Inscription confirmée
+  UI --> E : Message de succès,\nplaces restantes mises à jour
+end
+@enduml

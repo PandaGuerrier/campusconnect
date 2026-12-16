@@ -20,9 +20,27 @@ CampusConnect vise à :
 
 🟡 **Phase de conception.**
 
-Aucune fonctionnalité n'est développée à ce jour et ce dépôt ne contient pas encore de code applicatif. Il contient la documentation du projet : notes de sprint (`SPRINT_NOTES.md`) et diagrammes UML de conception (`docs/uml/`). Les statuts « Terminé » visibles dans Jira pendant le Sprint 1 correspondent à un avancement simulé dans le cadre des TD, pas à du code livré.
+Aucune fonctionnalité n'est développée de bout en bout à ce jour : le dépôt contient des premières pages HTML (formulaires sans back) proposées par Pull Request, ainsi que la documentation du projet : notes de sprint (`SPRINT_NOTES.md`) et diagrammes UML de conception (`docs/uml/`). Les statuts « Terminé » visibles dans Jira pendant le Sprint 1 correspondent à un avancement simulé dans le cadre des TD, pas à du code livré.
 
 Les choix techniques (langages, frameworks, hébergement) restent à définir par l'équipe. Il n'y a donc pas encore d'instructions d'installation.
+
+## Sprint en cours
+
+**CC Sprint 1** (du 25 novembre au 23 décembre 2026) — tableau Jira : [projet CCG1](https://efrei-team-matheo.atlassian.net/jira/software/projects/CCG1/).
+
+**Sprint Goal :** l'étudiant peut créer son compte, se connecter, découvrir les événements publiés par les organisateurs et y réserver sa place : une première version réellement utilisable de CampusConnect.
+
+| User Story | Responsable | Branche |
+| --- | --- | --- |
+| [CCG1-17](https://efrei-team-matheo.atlassian.net/browse/CCG1-17) Se créer un compte | Julio (Jules) | `feature/CCG1-17-register` |
+| [CCG1-18](https://efrei-team-matheo.atlassian.net/browse/CCG1-18) Se connecter | Julio (Jules) | `feature/CCG1-18-login` |
+| [CCG1-19](https://efrei-team-matheo.atlassian.net/browse/CCG1-19) Création d'événement | Mathéo | à créer |
+| [CCG1-20](https://efrei-team-matheo.atlassian.net/browse/CCG1-20) S'inscrire à un événement | Theo | à créer |
+| [CCG1-14](https://efrei-team-matheo.atlassian.net/browse/CCG1-14) Consulter les événements | Adrian | à créer |
+
+Dépendances : la connexion (CCG1-18) suppose un compte existant (CCG1-17) ; l'inscription à un événement (CCG1-20) suppose d'être connecté et que des événements aient été créés (CCG1-19) et soient consultables (CCG1-14).
+
+Le suivi technique (PR, revues) est dans l'onglet **Projects** du dépôt ; Jira reste la référence du Sprint Backlog.
 
 ## Fonctionnalités envisagées
 
@@ -44,7 +62,7 @@ Toutes les fonctionnalités ci-dessous sont **prévues** et non implémentées.
 | --- | --- |
 | **Jira** | Product Backlog, User Stories, Sprints : [projet CCG1](https://efrei-team-matheo.atlassian.net/jira/software/projects/CCG1/) |
 | **Confluence** | Documentation fonctionnelle, technique et Agile |
-| **GitHub** | Ce dépôt : README et sources des diagrammes UML |
+| **GitHub** | Ce dépôt : code, sources UML, Pull Requests et revues de code, tableau Kanban (GitHub Projects) |
 | **PlantUML** | Diagrammes UML versionnés sous forme de texte (`docs/uml/*.puml`) |
 
 ## Documentation
@@ -91,7 +109,7 @@ Les sources modifiables sont dans [`docs/uml/`](docs/uml/). Les images ci-dessou
 ## Contribuer
 
 1. **Partir d'un ticket Jira.** Tout changement est rattaché à une User Story ou une sous-tâche du projet CCG1.
-2. **Créer une branche** préfixée par le type de changement et la clé du ticket : `docs/CCG1-20-…` pour la documentation, `feat/CCG1-20-…` pour une fonctionnalité.
+2. **Créer une branche** préfixée par le type de changement et la clé du ticket : `docs/CCG1-20-…` pour la documentation, `feature/CCG1-18-login` pour une fonctionnalité. Ne jamais pousser directement sur `main`.
 3. **Commits clairs** préfixés par la clé : `CCG1-20 : ajoute le diagramme de séquence`.
 4. **Ouvrir une Pull Request** vers `main`, avec le lien du ticket Jira, et la faire relire par au moins un autre membre de l'équipe.
 5. **Mettre à jour la documentation** : si un diagramme change, modifier le fichier `.puml` (pas l'image) et vérifier la cohérence avec la page Confluence concernée.
@@ -99,4 +117,9 @@ Les sources modifiables sont dans [`docs/uml/`](docs/uml/). Les images ci-dessou
 
 ## Équipe
 
-Mathéo, Julio, Theo, Adrian — équipe Scrum CampusConnect.
+| Membre | User Stories du Sprint 1 |
+| --- | --- |
+| Julio (Jules Lofficial, @PandaGuerrier) | CCG1-17, CCG1-18 |
+| Mathéo Noguès | CCG1-19 |
+| Theo | CCG1-20 |
+| Adrian Chesneau | CCG1-14 |

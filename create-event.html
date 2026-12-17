@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Créer un événement — CampusConnect</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; }
+    label { display: block; margin-top: 12px; }
+    input, textarea { width: 100%; padding: 8px; box-sizing: border-box; font: inherit; }
+    textarea { min-height: 120px; resize: vertical; }
+    button { margin-top: 16px; padding: 8px 16px; }
+    button:disabled { cursor: not-allowed; opacity: 0.6; }
+    .aide { font-size: 0.9em; color: #555; }
+    .erreur { color: #b00020; }
+    .succes { color: #1b5e20; }
+  </style>
+</head>
+<body>
+  <!-- CCG1-19 Création d'événement : maquette de conception, aucun serveur n'est branché. -->
+  <h1>Créer un événement</h1>
+  <p class="aide">Les champs marqués d'un * sont obligatoires.</p>
+
+  <form id="form-evenement" novalidate>
+    <label for="nom">Nom de l'événement *</label>
+    <input type="text" id="nom" name="nom" maxlength="100" required>
+
+    <label for="date">Date et heure *</label>
+    <input type="datetime-local" id="date" name="date" required>
+
+    <label for="lieu">Lieu *</label>
+    <input type="text" id="lieu" name="lieu" maxlength="100" required>
+
+    <label for="places">Nombre de places *</label>
+    <input type="number" id="places" name="places" min="1" step="1" required>
+
+    <label for="description">Description *</label>
+    <textarea id="description" name="description" maxlength="2000" required></textarea>
+
+    <button type="submit" id="valider" disabled>Créer l'événement</button>
+  </form>
+
+  <p id="message" role="alert" aria-live="polite"></p>
+
+  <script>
+    const form = document.getElementById("form-evenement");
+    const bouton = document.getElementById("valider");
+    const message = document.getElementById("message");
+    const champs = ["nom", "date", "lieu", "places", "description"].map(function (id) {
+      return document.getElementById(id);
+    });
+
+    function afficher(texte, type) {
+      message.textContent = texte;
+      message.className = type;
+    }
+
+    // Critère : le bouton n'est cliquable que si tous les champs obligatoires sont remplis.
+    function majBouton() {
+      bouton.disabled = !champs.every(function (champ) {
+        return champ.value.trim() !== "";
+      });
+    }
+
+    champs.forEach(function (champ) {
+      champ.addEventListener("input", majBouton);
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const date = new Date(document.getElementById("date").value);
+      if (isNaN(date.getTime()) || date <= new Date()) {
+        afficher("La date de l'événement doit être dans le futur.", "erreur");
+        return;
+      }
+
+      const places = Number(document.getElementById("places").value);
+      if (!Number.isInteger(places) || places < 1) {
+        afficher("Le nombre de places doit être un entier supérieur ou égal à 1.", "erreur");
+        return;
+      }
+
+      // Pas encore d'API : l'enregistrement de l'événement et le contrôle
+      // du rôle organisateur (CCG1-26) seront branchés quand le back sera choisi.
+      afficher("Formulaire valide : l'événement sera enregistré par l'API (à venir).", "succes");
+    });
+  </script>
+</body>
+</html>

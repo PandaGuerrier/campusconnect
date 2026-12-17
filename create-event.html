@@ -69,13 +69,13 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
-      const date = new Date(form.date.value);
+      const date = new Date(document.getElementById("date").value);
       if (isNaN(date.getTime()) || date <= new Date()) {
         afficher("La date de l'événement doit être dans le futur.", "erreur");
         return;
       }
 
-      const places = Number(form.places.value);
+      const places = Number(document.getElementById("places").value);
       if (!Number.isInteger(places) || places < 1) {
         afficher("Le nombre de places doit être un entier supérieur ou égal à 1.", "erreur");
         return;
